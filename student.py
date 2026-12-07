@@ -1,5 +1,21 @@
 
-students = []
+import json
+
+def load_students():
+    try:
+        with open("students.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+
+def save_students():
+    with open("students.json", "w") as file:
+        json.dump(students, file, indent=4)
+
+
+students = load_students()
+
 
 def add_student():
     student_id = input("Enter Student ID: ")
@@ -19,6 +35,7 @@ def add_student():
     }
 
     students.append(student)
+    save_students()
     print("Student added successfully!")
 
 
@@ -51,6 +68,7 @@ def update_student():
         if s["id"] == student_id:
             s["name"] = input("Enter New Name: ")
             s["marks"] = float(input("Enter New Marks: "))
+            save_students()
             print("Student updated successfully!")
             return
 
@@ -63,6 +81,7 @@ def delete_student():
     for s in students:
         if s["id"] == student_id:
             students.remove(s)
+            save_students()
             print("Student deleted successfully!")
             return
 
@@ -107,4 +126,3 @@ while True:
         break
     else:
         print("Invalid choice!")
-
